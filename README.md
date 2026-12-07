@@ -2,6 +2,11 @@
 
 https://ebosbd.com সাইটের Android অ্যাপ (WebView)।
 
+**সর্বশেষ APK ডাউনলোড (মোবাইল থেকে সরাসরি):**
+https://github.com/mdnurmohammad217/ebosapp/releases/latest/download/EbosBD.apk
+
+`main` branch-এ কিছু push করলেই নতুন APK নিজে থেকে তৈরি হয়ে নতুন Release-এ যোগ হয়।
+
 ## APK বানানোর সহজ উপায়: GitHub (কম্পিউটারে কিছু install করা লাগবে না)
 
 1. GitHub-এ একটা **Private** repository খুলুন (যেমন `ebosbd-app`)।

@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +44,31 @@ jobs:
         with:
           name: EbosBD-APK
           path: app/build/outputs/apk/release/*.apk
+
+      # Direct phone-friendly download:
+      # https://github.com/<owner>/<repo>/releases/latest/download/EbosBD.apk
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/*.apk EbosBD.apk
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" EbosBD.apk \
+            --repo "${{ github.repository }}" \
+            --title "EbosBD App (build ${{ github.run_number }})" \
+            --notes "Download EbosBD.apk below and install it on your Android phone." \
+            --latest
+
+      - name: Save APK to the apk branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/apkbranch && cp EbosBD.apk /tmp/apkbranch/
+          cd /tmp/apkbranch
+          git init -q -b apk
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q --allow-empty -m "APK build ${{ github.run_number }}"
+          git add EbosBD.apk
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q --amend -m "APK build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" apk
